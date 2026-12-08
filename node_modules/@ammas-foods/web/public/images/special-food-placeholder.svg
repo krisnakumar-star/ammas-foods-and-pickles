@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 620" role="img" aria-labelledby="title desc">
+  <title id="title">Special food photo placeholder</title>
+  <desc id="desc">Decorative plate illustration. Replace with a photograph of the prepared dish.</desc>
+  <defs>
+    <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#e8dfca"/><stop offset="1" stop-color="#c9d0bd"/></linearGradient>
+    <radialGradient id="plate"><stop stop-color="#fffdf7"/><stop offset=".9" stop-color="#f1eadc"/><stop offset="1" stop-color="#d4c8ae"/></radialGradient>
+  </defs>
+  <rect width="900" height="620" fill="url(#bg)"/>
+  <circle cx="450" cy="310" r="218" fill="#9b8558" opacity=".24"/>
+  <circle cx="450" cy="295" r="205" fill="url(#plate)" stroke="#fffdf7" stroke-width="12"/>
+  <circle cx="450" cy="295" r="148" fill="#d7c49a" opacity=".48"/>
+  <path d="M361 308c34-75 115-90 175-45-18 70-89 113-158 88-23-8-31-22-17-43Z" fill="#75825e" opacity=".72"/>
+  <circle cx="395" cy="270" r="15" fill="#b9663f"/><circle cx="472" cy="340" r="13" fill="#b9663f"/><circle cx="500" cy="265" r="10" fill="#d5a450"/>
+  <path d="M262 494h376" stroke="#fffdf7" stroke-opacity=".65" stroke-width="3"/>
+  <text x="450" y="535" text-anchor="middle" fill="#435340" font-family="Georgia,serif" font-size="24">Add your food photograph in Admin Foods</text>
+</svg>

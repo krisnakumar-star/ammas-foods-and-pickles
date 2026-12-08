@@ -1,0 +1,265 @@
+
+.admin-settings-page {
+  padding-bottom: 50px;
+  color: #26352d;
+}
+
+.admin-settings-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 30px;
+  color: #9a8050;
+}
+
+.admin-settings-heading h1 {
+  margin: 0;
+  color: #24392e;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 34px;
+  font-weight: 600;
+}
+
+.admin-settings-heading p {
+  margin: 8px 0 0;
+  color: #858b83;
+  font-size: 13px;
+}
+
+.admin-settings-card {
+  margin-bottom: 22px;
+  padding: 25px;
+  background: #fff;
+  border: 1px solid #eeeae1;
+  border-radius: 13px;
+}
+
+.settings-section-heading {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin-bottom: 24px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid #f0eee8;
+}
+
+.settings-section-heading > svg {
+  flex-shrink: 0;
+  color: #9a8050;
+}
+
+.settings-section-heading h2 {
+  margin: 0;
+  color: #293c30;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 21px;
+  font-weight: 600;
+}
+
+.settings-section-heading p {
+  margin: 5px 0 0;
+  color: #92958e;
+  font-size: 11px;
+}
+
+.settings-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.settings-form-grid > label,
+.admin-settings-card > label {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  color: #526356;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.settings-form-grid input:not([type="checkbox"]),
+.admin-settings-card > label input,
+.admin-settings-card textarea {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 12px 13px;
+  color: #26352d;
+  background: #fffefa;
+  border: 1px solid #e5e3da;
+  border-radius: 7px;
+  outline: none;
+  font: inherit;
+  font-size: 12px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.settings-form-grid input:focus,
+.admin-settings-card > label input:focus,
+.admin-settings-card textarea:focus {
+  border-color: #819783;
+  box-shadow: 0 0 0 3px rgba(129, 151, 131, 0.12);
+}
+
+.settings-form-grid small,
+.admin-settings-card > label small {
+  color: #999d95;
+  font-size: 10px;
+  font-weight: 400;
+}
+
+.settings-full-width {
+  grid-column: 1 / -1;
+}
+
+.admin-settings-card textarea {
+  min-height: 85px;
+  resize: vertical;
+}
+
+.settings-toggle-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 15px;
+  background: #faf9f5;
+  border: 1px solid #efede5;
+  border-radius: 9px;
+}
+
+.settings-toggle-row > div {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.settings-toggle-row strong {
+  color: #405448;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.settings-toggle-row small {
+  color: #92958e;
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.settings-toggle-row input[type="checkbox"] {
+  flex-shrink: 0;
+  width: 19px;
+  height: 19px;
+  accent-color: #294b3b;
+  cursor: pointer;
+}
+
+.settings-information {
+  margin-top: 20px;
+  padding: 14px 16px;
+  color: #6b755f;
+  background: #f4f5ec;
+  border-left: 3px solid #9a8050;
+  border-radius: 5px;
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.settings-main-toggle {
+  margin-bottom: 20px;
+}
+
+.settings-readonly-field {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 9px;
+  min-height: 65px;
+  padding: 12px 14px;
+  background: #f8f7f2;
+  border: 1px solid #efede5;
+  border-radius: 8px;
+}
+
+.settings-readonly-field span {
+  color: #92958e;
+  font-size: 10px;
+}
+
+.settings-readonly-field strong {
+  color: #294b3b;
+  font-size: 13px;
+}
+
+.settings-toggle-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.admin-settings-save {
+  display: flex;
+  justify-content: flex-end;
+  padding-top: 5px;
+}
+
+.admin-settings-save button {
+  min-width: 185px;
+}
+
+.admin-settings-save button:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.settings-message {
+  margin-bottom: 20px;
+  padding: 13px 16px;
+  border-radius: 8px;
+  font-size: 12px;
+}
+
+.settings-message.success {
+  color: #326b43;
+  background: #eaf4eb;
+  border: 1px solid #d3e7d5;
+}
+
+.settings-message.error {
+  color: #a14b40;
+  background: #fff0ed;
+  border: 1px solid #f0d0c9;
+}
+
+@media (max-width: 750px) {
+  .settings-form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .settings-full-width {
+    grid-column: auto;
+  }
+
+  .admin-settings-card {
+    padding: 19px;
+  }
+
+  .admin-settings-heading h1 {
+    font-size: 29px;
+  }
+}
+
+@media (max-width: 480px) {
+  .settings-toggle-row {
+    align-items: flex-start;
+  }
+
+  .admin-settings-save {
+    justify-content: stretch;
+  }
+
+  .admin-settings-save button {
+    width: 100%;
+  }
+}

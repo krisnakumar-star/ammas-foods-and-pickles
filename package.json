@@ -1,0 +1,23 @@
+{
+  "name": "ammas-foods-pickles",
+  "version": "1.0.0",
+  "private": true,
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "packageManager": "npm@11.5.2",
+  "workspaces": [
+    "apps/web",
+    "apps/api",
+    "packages/shared"
+  ],
+  "overrides": {
+    "vite": "7.3.8"
+  },
+  "scripts": {
+    "dev:web": "npm run dev --workspace=@ammas-foods/web",
+    "dev:api": "npm run dev --workspace=@ammas-foods/api",
+    "build:web": "npm run build --workspace=@ammas-foods/web",
+    "build:api": "npm run build --workspace=@ammas-foods/api"
+  }
+}
