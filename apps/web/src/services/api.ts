@@ -1,8 +1,12 @@
 
 import { useAuthStore } from "../store/authStore";
 
-const API_URL =
-  (import.meta.env.VITE_API_URL || "http://localhost:5001/api").replace(/\/+$/, "");
+const API_URL = (
+  import.meta.env.VITE_API_BASE_URL ||
+  (import.meta.env.DEV
+    ? "http://localhost:5001/api"
+    : "https://ammas-foods-api.onrender.com/api")
+).replace(/\/+$/, "");
 
 interface ApiOptions extends Omit<RequestInit, "body"> {
   body?: unknown;

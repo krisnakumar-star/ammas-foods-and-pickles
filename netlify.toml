@@ -1,0 +1,12 @@
+[build]
+  base = "."
+  command = "npm run build:web"
+  publish = "apps/web/dist"
+
+[build.environment]
+  VITE_API_BASE_URL = "https://ammas-foods-api.onrender.com/api"
+
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200

@@ -1,0 +1,579 @@
+.pickle-experience {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(56px, 7vw, 92px) 0;
+  background:
+    radial-gradient(ellipse at 78% 48%, rgba(222, 211, 184, 0.28), transparent 38%),
+    var(--color-bg-warm, #f2eee3);
+}
+
+.pickle-experience-inner {
+  display: grid;
+  grid-template-columns: minmax(260px, 0.78fr) minmax(440px, 1.22fr);
+  align-items: center;
+  gap: clamp(24px, 5vw, 74px);
+}
+
+.pickle-copy {
+  position: relative;
+  z-index: 1;
+  max-width: 470px;
+}
+
+.pickle-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: #8d7548;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.pickle-copy h2 {
+  margin: 20px 0 17px;
+  color: var(--color-text, #242820);
+  font-family: var(--font-heading, Georgia, serif);
+  font-size: clamp(36px, 4.3vw, 57px);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -1.7px;
+}
+
+.pickle-copy h2 em {
+  display: block;
+  color: var(--color-primary, #29452e);
+  font-weight: 500;
+}
+
+.pickle-copy p {
+  max-width: 390px;
+  margin: 0;
+  color: var(--color-text-secondary, #666a60);
+  font-size: 14px;
+  line-height: 1.85;
+}
+
+.pickle-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
+  margin-top: 27px;
+}
+
+.pickle-open-button {
+  min-height: 48px;
+  padding: 0 19px;
+  border: 1px solid var(--color-primary, #29452e);
+  border-radius: 3px;
+  background: var(--color-primary, #29452e);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+  transition: background 180ms ease, transform 180ms ease;
+}
+
+.pickle-open-button:hover {
+  transform: translateY(-2px);
+  background: var(--color-primary-dark, #1d3422);
+}
+
+.pickle-catalogue-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  border-bottom: 1px solid var(--color-accent, #b3945e);
+  padding: 0 0 5px;
+  color: var(--color-primary, #29452e);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.pickle-catalogue-link svg {
+  transition: transform 180ms ease;
+}
+
+.pickle-catalogue-link:hover svg {
+  transform: translate(2px, -2px);
+}
+
+.pickle-scene-wrap {
+  min-width: 0;
+}
+
+.pickle-scene {
+  position: relative;
+  width: 100%;
+  height: clamp(390px, 38vw, 470px);
+  perspective: 1250px;
+  isolation: isolate;
+}
+
+.pickle-scene-glow {
+  position: absolute;
+  top: 19%;
+  left: 20%;
+  width: 60%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: rgba(192, 168, 117, 0.2);
+  filter: blur(55px);
+  opacity: 0.45;
+  transition: opacity 500ms ease, transform 700ms ease;
+  pointer-events: none;
+}
+
+.pickle-scene:has(.pickle-box-button.is-open) .pickle-scene-glow {
+  transform: scale(1.12);
+  opacity: 0.75;
+}
+
+.pickle-box-button {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  perspective: 1250px;
+  transform-style: preserve-3d;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.pickle-box-button:focus-visible {
+  outline: 2px solid var(--color-accent, #b3945e);
+  outline-offset: -4px;
+  border-radius: 8px;
+}
+
+.pickle-scene-shadow {
+  position: absolute;
+  left: 14%;
+  right: 12%;
+  bottom: 27px;
+  height: 35px;
+  border-radius: 50%;
+  background: rgba(52, 42, 26, 0.22);
+  filter: blur(15px);
+  transform: scaleX(0.9);
+  animation: pickle-box-breathe 5s ease-in-out infinite;
+}
+
+.pickle-box-interior {
+  position: absolute;
+  left: 12%;
+  right: 12%;
+  bottom: 47px;
+  height: 195px;
+  border: 5px solid #785432;
+  border-bottom-width: 8px;
+  background:
+    linear-gradient(180deg, rgba(48, 34, 20, 0.38), transparent 42%),
+    repeating-linear-gradient(5deg, rgba(255,255,255,0.035) 0 1px, transparent 1px 7px),
+    #65482f;
+  box-shadow: inset 0 16px 24px rgba(35, 24, 13, 0.34), 0 18px 30px rgba(61, 46, 27, 0.12);
+  transform: rotateX(4deg);
+  transform-origin: bottom;
+}
+
+.pickle-box-well {
+  position: absolute;
+  left: 15%;
+  right: 15%;
+  bottom: 161px;
+  height: 76px;
+  border: 2px solid rgba(217, 194, 151, 0.6);
+  border-bottom: 0;
+  border-radius: 50% 50% 0 0 / 22% 22% 0 0;
+  background: linear-gradient(180deg, rgba(37, 27, 18, 0.35), rgba(130, 96, 59, 0.1));
+  opacity: 0.8;
+  transform: rotateX(5deg);
+}
+
+.pickle-box-products {
+  position: absolute;
+  z-index: 5;
+  right: 13%;
+  bottom: 168px;
+  left: 13%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: clamp(4px, 1vw, 12px);
+  transform-style: preserve-3d;
+  pointer-events: none;
+}
+
+.pickle-product {
+  display: flex;
+  min-width: 0;
+  flex: 1 1 0;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+  transform-origin: center bottom;
+}
+
+.pickle-product-image {
+  display: block;
+  width: min(100%, 106px);
+  aspect-ratio: 0.72;
+  overflow: hidden;
+  border: 3px solid #f1e8d5;
+  border-bottom-width: 5px;
+  border-radius: 34% 34% 12% 12% / 15% 15% 8% 8%;
+  background: #e8dcc0;
+  box-shadow: 0 10px 21px rgba(30, 25, 17, 0.2), inset 0 0 0 1px rgba(66, 52, 31, 0.12);
+}
+
+.pickle-product-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 53%;
+  user-select: none;
+}
+
+.pickle-product:nth-child(3) .pickle-product-image img {
+  object-fit: contain;
+  object-position: center;
+  background: #f3ebda;
+}
+
+.pickle-product-name {
+  max-width: 100%;
+  overflow: hidden;
+  padding: 3px 7px;
+  border: 1px solid rgba(241, 232, 213, 0.9);
+  border-radius: 2px;
+  background: #f8f4e9;
+  color: #34462e;
+  font-family: var(--font-heading, Georgia, serif);
+  font-size: clamp(11px, 1vw, 14px);
+  line-height: 1.25;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  box-shadow: 0 4px 10px rgba(35, 28, 18, 0.12);
+}
+
+.pickle-box-side {
+  position: absolute;
+  z-index: 6;
+  right: 7%;
+  bottom: 47px;
+  width: 8%;
+  height: 155px;
+  border: 2px solid #6f4c2c;
+  background:
+    repeating-linear-gradient(90deg, rgba(255,255,255,0.04) 0 1px, transparent 1px 6px),
+    linear-gradient(110deg, #a77948, #8c6036);
+  clip-path: polygon(0 0, 100% 12%, 100% 100%, 0 100%);
+  transform: skewY(-3deg);
+}
+
+.pickle-box-front {
+  position: absolute;
+  z-index: 7;
+  right: 13%;
+  bottom: 47px;
+  left: 12%;
+  display: flex;
+  height: 127px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid #785432;
+  border-top-color: #c59861;
+  background:
+    repeating-linear-gradient(2deg, rgba(255,255,255,0.035) 0 1px, transparent 1px 6px),
+    linear-gradient(150deg, #bd8d58, #a97743 55%, #95683d);
+  color: #f8f0dd;
+  box-shadow: 0 14px 24px rgba(60, 42, 24, 0.22), inset 0 1px rgba(255,255,255,0.2);
+  transform: translateZ(27px);
+}
+
+.pickle-box-seal {
+  display: grid;
+  width: 25px;
+  height: 25px;
+  place-items: center;
+  margin-bottom: 2px;
+  border: 1px solid rgba(249, 240, 220, 0.68);
+  border-radius: 50%;
+  color: #f2dfb8;
+}
+
+.pickle-box-brand,
+.pickle-lid-brand {
+  font-family: var(--font-heading, Georgia, serif);
+  font-size: 26px;
+  font-style: italic;
+  line-height: 1;
+}
+
+.pickle-box-subbrand,
+.pickle-lid-subbrand {
+  margin-top: 5px;
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 2.2px;
+}
+
+.pickle-box-rule {
+  width: 62px;
+  height: 1px;
+  margin: 8px 0 5px;
+  background: rgba(247, 235, 208, 0.68);
+}
+
+.pickle-box-tagline {
+  font-size: 7px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+}
+
+.pickle-box-lid {
+  position: absolute;
+  z-index: 8;
+  right: 10%;
+  bottom: 193px;
+  left: 9%;
+  display: grid;
+  height: 151px;
+  place-items: center;
+  border: 3px solid #76512e;
+  outline: 1px solid rgba(237, 214, 175, 0.56);
+  outline-offset: -9px;
+  background:
+    repeating-linear-gradient(3deg, rgba(255,255,255,0.04) 0 1px, transparent 1px 7px),
+    linear-gradient(145deg, #d0a46d, #b5854f 48%, #a27442);
+  color: #f8f0dd;
+  transform: rotateX(0deg) translateZ(22px);
+  transform-origin: center bottom;
+  transform-style: preserve-3d;
+  backface-visibility: visible;
+  box-shadow: 0 12px 21px rgba(57, 40, 21, 0.18), inset 0 1px rgba(255,255,255,0.25);
+}
+
+.pickle-box-button.is-open .pickle-box-lid {
+  z-index: 3;
+}
+
+.pickle-lid-stamp {
+  display: flex;
+  min-width: 146px;
+  min-height: 78px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(247, 234, 207, 0.72);
+  outline: 1px solid rgba(247, 234, 207, 0.4);
+  outline-offset: 4px;
+  text-shadow: 0 1px rgba(70, 42, 20, 0.2);
+}
+
+.pickle-lid-brand {
+  font-size: 24px;
+}
+
+.pickle-lid-subbrand {
+  font-size: 7px;
+  letter-spacing: 2px;
+}
+
+.pickle-particle {
+  position: absolute;
+  z-index: 9;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #c6a86e;
+  box-shadow: 0 0 8px rgba(196, 162, 94, 0.58);
+  pointer-events: none;
+}
+
+.pickle-scene-caption {
+  margin: -2px 0 0;
+  color: var(--color-text-muted, #929388);
+  font-size: 10px;
+  letter-spacing: 1.2px;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+@keyframes pickle-box-breathe {
+  0%, 100% { transform: scaleX(0.9); opacity: 0.75; }
+  50% { transform: scaleX(0.94); opacity: 1; }
+}
+
+@media (max-width: 950px) {
+  .pickle-experience-inner {
+    grid-template-columns: minmax(230px, 0.8fr) minmax(360px, 1.2fr);
+    gap: 22px;
+  }
+
+  .pickle-scene {
+    height: 410px;
+  }
+
+  .pickle-product-image {
+    width: min(100%, 88px);
+  }
+
+  .pickle-box-interior {
+    height: 173px;
+  }
+
+  .pickle-box-lid {
+    bottom: 181px;
+    height: 136px;
+  }
+
+  .pickle-box-products {
+    bottom: 157px;
+  }
+
+  .pickle-box-front {
+    height: 116px;
+  }
+}
+
+@media (max-width: 760px) {
+  .pickle-experience {
+    padding: 58px 0 52px;
+  }
+
+  .pickle-experience-inner {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 15px;
+  }
+
+  .pickle-copy {
+    max-width: 560px;
+    margin-inline: auto;
+    text-align: center;
+  }
+
+  .pickle-copy h2 {
+    font-size: clamp(36px, 8vw, 48px);
+  }
+
+  .pickle-copy p {
+    margin-inline: auto;
+  }
+
+  .pickle-actions {
+    justify-content: center;
+    margin-top: 22px;
+  }
+
+  .pickle-scene {
+    width: min(100%, 540px);
+    height: 400px;
+    margin-inline: auto;
+  }
+
+  .pickle-product-image {
+    width: min(100%, 94px);
+  }
+}
+
+@media (max-width: 440px) {
+  .pickle-experience {
+    padding: 50px 0 42px;
+  }
+
+  .pickle-copy h2 {
+    margin-top: 15px;
+    font-size: 36px;
+  }
+
+  .pickle-copy p {
+    font-size: 13px;
+  }
+
+  .pickle-actions {
+    gap: 15px;
+  }
+
+  .pickle-open-button {
+    min-height: 46px;
+    padding-inline: 14px;
+  }
+
+  .pickle-scene {
+    height: 345px;
+  }
+
+  .pickle-box-interior {
+    left: 7%;
+    right: 7%;
+    bottom: 39px;
+    height: 154px;
+  }
+
+  .pickle-box-side {
+    right: 2%;
+    bottom: 39px;
+    height: 128px;
+  }
+
+  .pickle-box-front {
+    right: 8%;
+    bottom: 39px;
+    left: 7%;
+    height: 102px;
+  }
+
+  .pickle-box-lid {
+    right: 5%;
+    bottom: 164px;
+    left: 4%;
+    height: 122px;
+  }
+
+  .pickle-box-products {
+    right: 7%;
+    bottom: 145px;
+    left: 7%;
+    gap: 3px;
+  }
+
+  .pickle-product-image {
+    width: min(100%, 70px);
+    border-width: 2px;
+    border-bottom-width: 4px;
+  }
+
+  .pickle-product-name {
+    padding-inline: 4px;
+    font-size: 10px;
+  }
+
+  .pickle-box-brand {
+    font-size: 22px;
+  }
+
+  .pickle-box-subbrand {
+    font-size: 7px;
+  }
+
+  .pickle-box-tagline {
+    font-size: 6px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pickle-scene-shadow {
+    animation: none;
+  }
+
+  .pickle-scene-glow,
+  .pickle-open-button,
+  .pickle-catalogue-link svg {
+    transition: none;
+  }
+}

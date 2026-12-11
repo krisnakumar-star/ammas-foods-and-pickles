@@ -16,8 +16,8 @@
   },
   "scripts": {
     "dev:web": "npm run dev --workspace=@ammas-foods/web",
-    "dev:api": "npm run dev --workspace=@ammas-foods/api",
+    "dev:api": "npm run dev --workspace=ammas-foods-api",
     "build:web": "npm run build --workspace=@ammas-foods/web",
-    "build:api": "npm run build --workspace=@ammas-foods/api"
+    "build:api": "npm run build --workspace=ammas-foods-api"
   }
 }

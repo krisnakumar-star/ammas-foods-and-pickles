@@ -1,6 +1,7 @@
 
 import Navbar from "../components/layout/Navbar";
 import Hero from "../components/home/Hero";
+import PickleBoxAnimation from "../components/home/PickleBoxAnimation";
 import FeaturedProducts from "../components/home/FeaturedProducts";
 import Story from "../components/home/Story";
 import FoodExperience from "../components/home/FoodExperience";
@@ -14,6 +15,7 @@ export default function HomePage() {
 
       <main>
         <Hero />
+        <PickleBoxAnimation />
         <FeaturedProducts />
         <FoodExperience />
         <Story />

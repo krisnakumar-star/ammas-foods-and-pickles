@@ -6,6 +6,7 @@ import cors from "cors";
 import helmet from "helmet";
 import cookieParser from "cookie-parser";
 import rateLimit from "express-rate-limit";
+import mongoose from "mongoose";
 
 import connectDatabase from "./config/database.js";
 import { ensureInitialSpecialFoods } from "./scripts/seedSpecialFoods.js";
@@ -27,14 +28,36 @@ const app = express();
 
 const PORT = Number(process.env.PORT) || 5001;
 const CLIENT_URL = process.env.CLIENT_URL || "http://localhost:5173";
-const allowedClientOrigins = new Set([CLIENT_URL]);
+const isProduction = process.env.NODE_ENV === "production";
+const isLocalOrigin = (origin: string): boolean => {
+  try {
+    const hostname = new URL(origin).hostname;
+    return hostname === "localhost" || hostname === "127.0.0.1";
+  } catch {
+    return false;
+  }
+};
+const allowedClientOrigins = new Set([
+  "https://ammasfoodsandpickles.com",
+  "https://www.ammasfoodsandpickles.com",
+  ...(!isProduction || !isLocalOrigin(CLIENT_URL) ? [CLIENT_URL] : []),
+  ...(process.env.CORS_ORIGINS || "")
+    .split(",")
+    .map((origin) => origin.trim())
+    .filter((origin) => origin && (!isProduction || !isLocalOrigin(origin))),
+]);
+
+if (!isProduction) {
+  allowedClientOrigins.add("http://localhost:5173");
+  allowedClientOrigins.add("http://127.0.0.1:5173");
+}
 
 try {
   const configuredClientUrl = new URL(CLIENT_URL);
-  if (configuredClientUrl.hostname === "localhost") {
+  if (!isProduction && configuredClientUrl.hostname === "localhost") {
     configuredClientUrl.hostname = "127.0.0.1";
     allowedClientOrigins.add(configuredClientUrl.origin);
-  } else if (configuredClientUrl.hostname === "127.0.0.1") {
+  } else if (!isProduction && configuredClientUrl.hostname === "127.0.0.1") {
     configuredClientUrl.hostname = "localhost";
     allowedClientOrigins.add(configuredClientUrl.origin);
   }
@@ -140,6 +163,14 @@ app.get("/", (_req, res) => {
 });
 
 app.get("/api/health", (_req, res) => {
+  if (mongoose.connection.readyState !== 1) {
+    res.status(503).json({
+      success: false,
+      message: "Database connection is unavailable",
+    });
+    return;
+  }
+
   res.status(200).json({
     success: true,
     message: "API is healthy",
@@ -156,9 +187,25 @@ const startServer = async (): Promise<void> => {
     await connectDatabase();
     await ensureInitialSpecialFoods();
 
-    app.listen(PORT, () => {
-      console.log(`Backend running at http://localhost:${PORT}`);
+    const server = app.listen(PORT, "0.0.0.0", () => {
+      console.log(`Backend listening on port ${PORT}`);
     });
+
+    const shutdown = (signal: string): void => {
+      console.log(`${signal} received; shutting down gracefully`);
+      server.close(() => {
+        void mongoose
+          .disconnect()
+          .then(() => process.exit(0))
+          .catch((error: unknown) => {
+            console.error("Error closing database connection:", error);
+            process.exit(1);
+          });
+      });
+    };
+
+    process.once("SIGTERM", () => shutdown("SIGTERM"));
+    process.once("SIGINT", () => shutdown("SIGINT"));
   } catch (error) {
     console.error("Unable to start backend:", error);
     process.exit(1);
